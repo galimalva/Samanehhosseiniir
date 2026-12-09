@@ -1,99 +1,98 @@
-
 ---
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="دلنوشته‌ها - سمانه حسینی" active="writings">
-  <style>
-    .writings-wrap {
+  <style is:global>
+    #publicWritings.writings-wrap {
       max-width: 1100px;
       margin: 0 auto;
       padding: 35px 20px 70px;
       direction: rtl;
     }
 
-    .writings-header {
+    #publicWritings .writings-header {
       text-align: center;
       padding: 45px 20px;
       margin-bottom: 35px;
-      background: linear-gradient(135deg, #443758, #764ba2);
+      background: linear-gradient(135deg, #064e3b, #10b981);
       border-radius: 16px;
       color: white;
     }
 
-    .writings-header h1 {
+    #publicWritings .writings-header h1 {
       font-size: 34px;
       color: white;
       margin: 0 0 12px;
     }
 
-    .writings-header p {
+    #publicWritings .writings-header p {
       font-size: 15px;
       line-height: 2;
       opacity: 0.9;
       margin: 0;
     }
 
-    .writings-count {
+    #publicWritings .writings-count {
       margin-bottom: 25px;
       color: #666;
       font-size: 14px;
     }
 
-    .writings-grid {
+    #publicWritings .writings-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 25px;
     }
 
-    .writing-card {
+    #publicWritings .writing-card {
       display: flex;
       flex-direction: column;
       background: white;
-      border: 1px solid #eee8f5;
+      border: 1px solid #d4ecde;
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
       transition: transform 0.3s, box-shadow 0.3s;
     }
 
-    .writing-card:hover {
+    #publicWritings .writing-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(118, 75, 162, 0.15);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15);
     }
 
-    .writing-image {
+    #publicWritings .writing-image {
       display: block;
       width: 100%;
       height: 200px;
       object-fit: cover;
     }
 
-    .writing-placeholder {
+    #publicWritings .writing-placeholder {
       height: 200px;
-      background: linear-gradient(135deg, #f3f0fa, #e3d5f5);
+      background: linear-gradient(135deg, #f0f9f3, #d4ecde);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #764ba2;
+      color: #10b981;
       font-size: 55px;
     }
 
-    .writing-body {
+    #publicWritings .writing-body {
       padding: 24px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
 
-    .writing-title {
-      color: #443758;
+    #publicWritings .writing-title {
+      color: #064e3b;
       font-size: 21px;
       line-height: 1.8;
       margin: 0 0 12px;
     }
 
-    .writing-meta {
+    #publicWritings .writing-meta {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
@@ -102,7 +101,7 @@ import Layout from '../layouts/Layout.astro';
       margin-bottom: 15px;
     }
 
-    .writing-excerpt {
+    #publicWritings .writing-excerpt {
       color: #555;
       font-size: 15px;
       font-style: italic;
@@ -113,10 +112,10 @@ import Layout from '../layouts/Layout.astro';
       overflow-wrap: anywhere;
     }
 
-    .writing-link {
+    #publicWritings .writing-link {
       display: inline-block;
       text-align: center;
-      background: #764ba2;
+      background: #10b981;
       color: white;
       text-decoration: none;
       padding: 12px 20px;
@@ -125,13 +124,13 @@ import Layout from '../layouts/Layout.astro';
       transition: background 0.3s;
     }
 
-    .writing-link:hover {
-      background: #5b4476;
+    #publicWritings .writing-link:hover {
+      background: #047857;
     }
 
-    .loading,
-    .empty,
-    .error-message {
+    #publicWritings .loading,
+    #publicWritings .empty,
+    #publicWritings .error-message {
       background: white;
       border-radius: 14px;
       text-align: center;
@@ -141,13 +140,13 @@ import Layout from '../layouts/Layout.astro';
       line-height: 2;
     }
 
-    .error-message {
+    #publicWritings .error-message {
       color: #991b1b;
     }
 
-    .retry-button {
+    #publicWritings .retry-button {
       display: inline-block;
-      background: #764ba2;
+      background: #10b981;
       color: white;
       padding: 11px 22px;
       border: none;
@@ -157,30 +156,30 @@ import Layout from '../layouts/Layout.astro';
       margin-top: 15px;
     }
 
-    .retry-button:hover {
-      background: #5b4476;
+    #publicWritings .retry-button:hover {
+      background: #047857;
     }
 
     @media (max-width: 600px) {
-      .writings-wrap {
+      #publicWritings.writings-wrap {
         padding: 20px 15px 40px;
       }
 
-      .writings-header {
+      #publicWritings .writings-header {
         padding: 30px 15px;
       }
 
-      .writings-header h1 {
+      #publicWritings .writings-header h1 {
         font-size: 27px;
       }
 
-      .writings-grid {
+      #publicWritings .writings-grid {
         grid-template-columns: 1fr;
       }
     }
   </style>
 
-  <main class="writings-wrap">
+  <div id="publicWritings" class="writings-wrap">
     <header class="writings-header">
       <h1>دلنوشته‌ها</h1>
       <p>
@@ -198,7 +197,7 @@ import Layout from '../layouts/Layout.astro';
         در حال بارگذاری دلنوشته‌ها...
       </div>
     </div>
-  </main>
+  </div>
 
   <script>
     import { supabase } from '../lib/supabase.js';

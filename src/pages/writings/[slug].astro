@@ -1,337 +1,206 @@
-
 ---
-import Layout from '../../layouts/Layout.astro';
+import Layout from '../../layouts/Layout.astro'
 
-export const prerender = false;
-
-const { slug } = Astro.params;
+const slug = Astro.params.slug
 ---
-
 <Layout title="دلنوشته - سمانه حسینی" active="writings">
+<style is:global>
+#writingDetail{
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+}
+#writingDetail .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #10b981;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 25px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: all 0.3s;
+}
+#writingDetail .back-link:hover {
+    background: #10b981;
+    color: white;
+    transform: translateX(5px);
+}
+#writingDetail .writing-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #f0f9f3, #d4ecde);
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+}
+#writingDetail .writing-header::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.18), transparent);
+    border-radius: 50%;
+}
+#writingDetail .writing-header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -30px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(5, 150, 105, 0.15), transparent);
+    border-radius: 50%;
+}
+#writingDetail .writing-header h1 {
+    font-size: 38px;
+    color: #064e3b;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+#writingDetail .writing-image {
+    width: 100%;
+    max-height: 450px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+#writingDetail .writing-meta {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    position: relative;
+    z-index: 1;
+}
+#writingDetail .writing-meta .meta-item { color: #555; }
+#writingDetail .writing-meta .meta-divider { color: #ccc; }
+#writingDetail .writing-content {
+    line-height: 2.2;
+    color: #2c2c2c;
+    font-size: 16px;
+    font-style: italic;
+}
+#writingDetail .writing-content p {
+    margin-bottom: 18px;
+    text-align: justify;
+    white-space: pre-line;
+}
+#writingDetail .writing-end {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    color: #10b981;
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+#writingDetail .loading {
+    text-align: center;
+    padding: 80px 20px;
+    color: #999;
+}
+#writingDetail .not-found {
+    text-align: center;
+    padding: 80px 20px;
+}
+#writingDetail .not-found h2 { color: #064e3b; margin-bottom: 10px; }
+#writingDetail .not-found p { color: #999; margin-bottom: 25px; }
+@media (max-width: 600px) {
+    #writingDetail .writing-header h1 { font-size: 28px; }
+    #writingDetail .writing-content { font-size: 15px; line-height: 2; }
+    #writingDetail{ padding: 20px 15px 40px; }
+}
+</style>
 
-  <style>
-    .writing-wrap {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 35px 20px 70px;
-      direction: rtl;
+<div id="writingDetail" class="writing-wrap" data-slug={slug}>
+    <a href="/writings" class="back-link">→ بازگشت به فهرست دلنوشته‌ها</a>
+    <div id="writingDetailContent" class="loading">در حال بارگذاری...</div>
+</div>
+
+<script>
+import { supabase } from '../../lib/supabase.js'
+
+async function loadWriting() {
+    const root = document.getElementById('writingDetail')
+    const content = document.getElementById('writingDetailContent')
+    if (!root || !content) return
+    const slug = root.dataset.slug
+    try {
+    const { data, error } = await supabase
+        .from('writings')
+        .select('*')
+        .eq('slug', slug)
+        .maybeSingle()
+
+    content.classList.remove('loading')
+
+    if (error) throw error
+    if (!data) {
+        document.title = 'دلنوشته یافت نشد - سمانه حسینی'
+        content.innerHTML = `
+            <div class="not-found">
+                <h2>دلنوشته یافت نشد</h2>
+                <p>این دلنوشته وجود ندارد یا حذف شده است.</p>
+                <a href="/writings" class="back-link">→ بازگشت به فهرست دلنوشته‌ها</a>
+            </div>
+        `
+        return
     }
 
-    .back-link {
-      display: inline-block;
-      color: #764ba2;
-      text-decoration: none;
-      font-size: 14px;
-      margin-bottom: 25px;
-      padding: 10px 16px;
-      border-radius: 8px;
-      background: #f5effa;
+    document.title = `${data.title} - سمانه حسینی`
+
+    const contentHtml = (data.content || '')
+        .split(/\n\s*\n/)
+        .map(p => {
+            const trimmed = p.trim()
+            if (!trimmed) return ''
+            return `<p>${escapeHtml(trimmed)}</p>`
+        })
+        .join('')
+
+    const dateStr = new Date(data.created_at).toLocaleDateString('fa-IR')
+
+    content.innerHTML = `
+        <header class="writing-header">
+            <h1>${escapeHtml(data.title)}</h1>
+            <div class="writing-meta">
+                <span class="meta-item">به‌قلم: ${escapeHtml(data.author || 'سمانه حسینی')}</span>
+                <span class="meta-divider">•</span>
+                <span class="meta-item">${dateStr}</span>
+            </div>
+        </header>
+        ${data.image_url ? `<img src="${escapeHtml(data.image_url)}" alt="${escapeHtml(data.title)}" class="writing-image">` : ''}
+        <div class="writing-content">${contentHtml}</div>
+        <div class="writing-end">● ● ●</div>
+    `
+    } catch (error) {
+        console.error('Writing load error:', error)
+        content.classList.remove('loading')
+        content.textContent = 'خطا در بارگذاری دلنوشته. لطفاً دوباره تلاش کنید.'
     }
+}
 
-    .back-link:hover {
-      background: #764ba2;
-      color: white;
-    }
-
-    .writing-header {
-      text-align: center;
-      padding: 35px 25px;
-      background: linear-gradient(135deg, #faf5ff, #f0e4fa);
-      border-radius: 15px;
-      margin-bottom: 30px;
-    }
-
-    .writing-header h1 {
-      font-size: 32px;
-      color: #59317d;
-      line-height: 1.7;
-      margin: 0 0 15px;
-    }
-
-    .writing-meta {
-      color: #666;
-      font-size: 14px;
-      line-height: 2;
-    }
-
-    .writing-meta span {
-      margin: 0 6px;
-    }
-
-    .writing-image {
-      width: 100%;
-      max-height: 450px;
-      object-fit: cover;
-      border-radius: 14px;
-      margin-bottom: 30px;
-    }
-
-    .writing-excerpt {
-      font-size: 17px;
-      color: #666;
-      line-height: 2.1;
-      padding: 20px;
-      border-right: 4px solid #a78bfa;
-      background: #faf7ff;
-      border-radius: 8px;
-      margin-bottom: 30px;
-      white-space: pre-line;
-    }
-
-    .writing-content {
-      font-size: 17px;
-      line-height: 2.5;
-      color: #292929;
-      overflow-wrap: anywhere;
-    }
-
-    .writing-content p {
-      margin: 0 0 24px;
-      white-space: pre-line;
-      text-align: justify;
-    }
-
-    .writing-end {
-      text-align: center;
-      color: #a78bfa;
-      margin-top: 45px;
-      font-size: 18px;
-      letter-spacing: 6px;
-    }
-
-    .loading,
-    .message {
-      text-align: center;
-      padding: 70px 20px;
-      color: #666;
-      line-height: 2;
-    }
-
-    .message h2 {
-      color: #59317d;
-      margin-bottom: 10px;
-    }
-
-    @media (max-width: 600px) {
-      .writing-wrap {
-        padding: 20px 15px 45px;
-      }
-
-      .writing-header {
-        padding: 25px 15px;
-      }
-
-      .writing-header h1 {
-        font-size: 25px;
-      }
-
-      .writing-content {
-        font-size: 16px;
-        line-height: 2.2;
-      }
-    }
-  </style>
-
-  <main class="writing-wrap">
-
-    <a href="/writings" class="back-link">
-      → بازگشت به فهرست دلنوشته‌ها
-    </a>
-
-    <div
-      id="writingContainer"
-      class="loading"
-      aria-live="polite"
-    >
-      در حال دریافت دلنوشته...
-    </div>
-
-  </main>
-
-  <script>
-    import { supabase } from '../../lib/supabase.js';
-
-    const container =
-      document.getElementById('writingContainer');
-
-    function escapeHtml(value) {
-      return String(value ?? '')
+function escapeHtml(str) {
+    if (str == null) return ''
+    return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
+        .replace(/'/g, '&#39;')
+}
 
-    function formatContent(text) {
-      return String(text ?? '')
-        .replace(/\r\n/g, '\n')
-        .split(/\n\s*\n/)
-        .filter(paragraph => paragraph.trim())
-        .map(paragraph => {
-          return `<p>${escapeHtml(paragraph.trim())}</p>`;
-        })
-        .join('');
-    }
-
-    function showMessage(title, message) {
-      if (!container) return;
-
-      container.className = 'message';
-
-      container.innerHTML = `
-        <h2>${escapeHtml(title)}</h2>
-        <p>${escapeHtml(message)}</p>
-      `;
-    }
-
-    async function loadWriting() {
-      if (!container) return;
-
-      // گرفتن شناسه از آدرس
-      const pathParts = window.location.pathname
-        .split('/')
-        .filter(Boolean);
-
-      let slug = '';
-
-      try {
-        slug = decodeURIComponent(pathParts[1] || '');
-      } catch {
-        showMessage(
-          'آدرس نامعتبر',
-          'شناسهٔ دلنوشته درست نیست.'
-        );
-        return;
-      }
-
-      if (!slug) {
-        showMessage(
-          'شناسه یافت نشد',
-          'آدرس دلنوشته ناقص است.'
-        );
-        return;
-      }
-
-      try {
-        // دریافت دلنوشته از Supabase
-        const { data, error } = await supabase
-          .from('writings')
-          .select('*')
-          .eq('slug', slug)
-          .maybeSingle();
-
-        if (error) throw error;
-
-        if (!data) {
-          showMessage(
-            'دلنوشته یافت نشد',
-            'این دلنوشته وجود ندارد یا در دسترس نیست.'
-          );
-          return;
-        }
-
-        // عنوان صفحه
-        document.title =
-          `${data.title || 'دلنوشته'} - سمانه حسینی`;
-
-        // تاریخ
-        let dateText = '';
-
-        if (data.created_at) {
-          const date = new Date(data.created_at);
-
-          if (!Number.isNaN(date.getTime())) {
-            dateText = date.toLocaleDateString('fa-IR');
-          }
-        }
-
-        // تصویر
-        const imageHtml = data.image_url
-          ? `
-            <img
-              class="writing-image"
-              src="${escapeHtml(data.image_url)}"
-              alt="${escapeHtml(data.title || 'تصویر دلنوشته')}"
-              loading="lazy"
-            />
-          `
-          : '';
-
-        // خلاصه
-        const excerptHtml = data.excerpt
-          ? `
-            <div class="writing-excerpt">
-              ${escapeHtml(data.excerpt)}
-            </div>
-          `
-          : '';
-
-        // رده سنی
-        const ageHtml = data.age_rating
-          ? `
-            <span>
-              رده سنی: ${escapeHtml(data.age_rating)}
-            </span>
-          `
-          : '';
-
-        // متن کامل
-        const contentHtml =
-          formatContent(data.content);
-
-        container.className = '';
-
-        container.innerHTML = `
-          <header class="writing-header">
-
-            <h1>
-              ${escapeHtml(data.title || 'بدون عنوان')}
-            </h1>
-
-            <div class="writing-meta">
-
-              <span>
-                به قلم:
-                ${escapeHtml(data.author || 'سمانه حسینی')}
-              </span>
-
-              ${dateText
-                ? `<span> | ${escapeHtml(dateText)}</span>`
-                : ''}
-
-              ${ageHtml
-                ? `<span> | ${ageHtml}</span>`
-                : ''}
-
-            </div>
-
-          </header>
-
-          ${imageHtml}
-
-          ${excerptHtml}
-
-          <article class="writing-content">
-            ${contentHtml}
-          </article>
-
-          <div class="writing-end">
-            ● ● ●
-          </div>
-        `;
-
-      } catch (error) {
-        console.error('Writing load error:', error);
-
-        showMessage(
-          'خطا در دریافت دلنوشته',
-          error.message || 'لطفاً دوباره تلاش کنید.'
-        );
-      }
-    }
-
-    loadWriting();
-  </script>
-
+loadWriting()
+</script>
 </Layout>

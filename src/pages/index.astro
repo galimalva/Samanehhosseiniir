@@ -91,13 +91,21 @@ import Layout from '../layouts/Layout.astro'
             color: #333;
             max-width: 600px;
             margin: 0 auto;
-            line-height: 2;
-            font-style: italic;
+            line-height: 2.2;
+            direction: rtl;
+            font-style: normal;
         }
+        .author-tagline p { margin: 0 0 16px; }
+        .author-tagline p:last-child { margin-bottom: 0; }
+        .author-intro { font-size: 28px; font-weight: bold; color: #064e3b; }
+        .author-welcome { font-size: 20px; font-weight: bold; color: #047857; }
         @media (max-width: 500px) {
             .portrait-wrapper, .portrait { width: 280px; height: 280px; }
             .author-name-fa { font-size: 36px; }
             .author-name-en { font-size: 16px; }
+            .author-tagline { font-size: 16px; }
+            .author-intro { font-size: 24px; }
+            .author-welcome { font-size: 18px; }
         }
     </style>
     <section class="hero">
@@ -110,10 +118,12 @@ import Layout from '../layouts/Layout.astro'
             <h1 class="author-name-fa">سمانه حسینی</h1>
             <div class="author-name-en">SAMANEH HOSSEINI</div>
             <div class="divider"></div>
-            <p class="author-tagline">
-                نویسنده و روایت‌پرداز معاصر<br>
-                داستان‌هایی از دل، دلنوشته‌هایی از جان
-            </p>
+            <div class="author-tagline">
+                <p class="author-intro">من سمانه‌ام.</p>
+                <p>میانِ واژه‌ها پناه می‌گیرم تا روایتگرِ آن چیزی باشم که در پسِ چهره‌ها و سکوت‌ها پنهان است.</p>
+                <p class="author-welcome">خوش آمدید به خانه‌ی نوشته‌های من.</p>
+                <p>امیدوارم در میان کلماتم، چیزی را که همیشه در جست‌وجویش بوده‌اید، پیدا کنید.</p>
+            </div>
         </div>
     </section>
 </Layout>
