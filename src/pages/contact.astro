@@ -32,59 +32,62 @@ import Layout from '../layouts/Layout.astro'
             background: white;
             border-radius: 14px;
             box-shadow: 0 2px 15px rgba(0,0,0,0.08);
-            padding: 30px;
+            padding: 35px 20px;
             margin-bottom: 25px;
+            text-align: center;
         }
 
         .contact-info h2 {
             color: #064e3b;
-            margin-bottom: 20px;
+            margin-bottom: 30px;
         }
 
-        .info-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 12px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .info-item:last-child {
-            border-bottom: none;
-        }
-
-        .info-item .icon {
-            font-size: 24px;
-            width: 40px;
-            height: 40px;
-            background: #ecfdf5;
-            border-radius: 8px;
+        .social-links {
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #047857;
-            flex-shrink: 0;
+            gap: 25px;
+            direction: ltr;
         }
 
-        .info-item .label {
-            font-size: 14px;
-            color: #777;
-        }
-
-        .info-item .value {
-            font-size: 15px;
-            color: #333;
-            font-weight: bold;
-            overflow-wrap: anywhere;
-        }
-
-        .info-item a {
-            color: #047857;
+        .social-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
             text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .info-item a:hover {
-            text-decoration: underline;
+        .social-icon:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .social-icon:focus-visible {
+            outline: 3px solid #064e3b;
+            outline-offset: 4px;
+        }
+
+        .instagram {
+            background: linear-gradient(
+                135deg,
+                #833ab4,
+                #e1306c,
+                #f77737
+            );
+        }
+
+        .telegram {
+            background: #229ED9;
+        }
+
+        .social-icon svg {
+            width: 34px;
+            height: 34px;
         }
     </style>
 
@@ -94,55 +97,69 @@ import Layout from '../layouts/Layout.astro'
     </div>
 
     <div class="container">
+
         <div class="contact-info">
 
             <h2>راه‌های ارتباطی</h2>
 
-            <div class="info-item">
-                <span class="icon">
-                    <svg width="24" height="24"
+            <div class="social-links">
+
+                <!-- Instagram -->
+                <a
+                    class="social-icon instagram"
+                    href="https://www.instagram.com/_samaneh1365_/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="اینستاگرام"
+                    title="اینستاگرام"
+                >
+                    <svg
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
                         stroke-width="2"
-                        aria-hidden="true">
-                        <rect x="3" y="3" width="18" height="18" rx="5"/>
+                        aria-hidden="true"
+                    >
+                        <rect
+                            x="3"
+                            y="3"
+                            width="18"
+                            height="18"
+                            rx="5"
+                        />
                         <circle cx="12" cy="12" r="4"/>
-                        <circle cx="17.5" cy="6.5" r="1"
-                            fill="currentColor" stroke="none"/>
+                        <circle
+                            cx="17.5"
+                            cy="6.5"
+                            r="1"
+                            fill="currentColor"
+                            stroke="none"
+                        />
                     </svg>
-                </span>
+                </a>
 
-                <div>
-                    <div class="label">اینستاگرام</div>
-                    <div class="value">
-                        <a href="https://www.instagram.com/_samaneh1365_/"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           dir="ltr">
-                            @_samaneh1365_
-                        </a>
-                    </div>
-                </div>
-            </div>
+                <!-- Telegram -->
+                <a
+                    class="social-icon telegram"
+                    href="https://t.me/hoseiny_1365"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="تلگرام"
+                    title="تلگرام"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path d="M21.8 3.2 2.6 10.6c-1.3.5-1.3 1.2-.2 1.5l4.9 1.5 11.3-7.1c.5-.3 1-.1.6.3L10 15.1l-.3 4.9c.5 0 .8-.2 1.1-.5l2.4-2.3 5 3.7c.9.5 1.5.2 1.7-.9l3.3-15.5c.3-1.3-.5-1.9-1.4-1.3Z"/>
+                    </svg>
+                </a>
 
-            <div class="info-item">
-                <span class="icon">✈️</span>
-
-                <div>
-                    <div class="label">تلگرام</div>
-                    <div class="value">
-                        <a href="https://t.me/hoseiny_1365"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           dir="ltr">
-                            @hoseiny_1365
-                        </a>
-                    </div>
-                </div>
             </div>
 
         </div>
+
     </div>
 
 </Layout>
