@@ -1,29 +1,147 @@
+
 ---
 import Layout from '../layouts/Layout.astro'
 ---
+
 <Layout title="ارتباط با من - سمانه حسینی" active="contact">
+
     <style>
-        .page-title { text-align: center; padding: 40px 20px 20px; background: linear-gradient(135deg, #f0f9f3, #d4ecde); }
-        .page-title h1 { font-size: 32px; color: #064e3b; margin-bottom: 8px; }
-        .page-title p { color: #666; }
-        .container { max-width: 600px; margin: 30px auto; padding: 0 20px; }
-        .contact-info { background: white; border-radius: 14px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); }
-        .contact-info { padding: 30px; margin-bottom: 25px; }
-        .contact-info h2 { color: #064e3b; margin-bottom: 20px; }
-        .info-item { display: flex; align-items: center; gap: 15px; padding: 12px 0; border-bottom: 1px solid #eee; }
-        .info-item:last-child { border-bottom: none; }
-        .info-item .icon { font-size: 24px; width: 40px; height: 40px; background: #ecfdf5; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #047857; flex-shrink: 0; }
-        .info-item .label { font-size: 14px; color: #777; }
-        .info-item .value { font-size: 15px; color: #333; font-weight: bold; overflow-wrap: anywhere; }
-        .info-item a { color: #047857; text-decoration: none; }
-        .info-item a:hover { text-decoration: underline; }
+        .page-title {
+            text-align: center;
+            padding: 40px 20px 20px;
+            background: linear-gradient(135deg, #f0f9f3, #d4ecde);
+        }
+
+        .page-title h1 {
+            font-size: 32px;
+            color: #064e3b;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #666;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .contact-info {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .contact-info h2 {
+            color: #064e3b;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item .icon {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            background: #ecfdf5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #047857;
+            flex-shrink: 0;
+        }
+
+        .info-item .label {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .info-item .value {
+            font-size: 15px;
+            color: #333;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .info-item a {
+            color: #047857;
+            text-decoration: none;
+        }
+
+        .info-item a:hover {
+            text-decoration: underline;
+        }
     </style>
-    <div class="page-title"><h1>✉️ ارتباط با من</h1><p>خوشحال می‌شوم از شما بشنوم</p></div>
+
+    <div class="page-title">
+        <h1>✉️ ارتباط با من</h1>
+        <p>خوشحال می‌شوم از شما بشنوم</p>
+    </div>
+
     <div class="container">
         <div class="contact-info">
+
             <h2>راه‌های ارتباطی</h2>
-            <div class="info-item"><span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span><div><div class="label">اینستاگرام</div><div class="value"><a href="https://www.instagram.com/samaneh1365/" target="_blank" rel="noopener noreferrer" dir="ltr">@samaneh1365</a></div></div></div>
-            <div class="info-item"><span class="icon">✈️</span><div><div class="label">تلگرام</div><div class="value"><a href="https://t.me/hoseiny_1365" target="_blank" rel="noopener noreferrer" dir="ltr">@hoseiny_1365</a></div></div></div>
+
+            <div class="info-item">
+                <span class="icon">
+                    <svg width="24" height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="17.5" cy="6.5" r="1"
+                            fill="currentColor" stroke="none"/>
+                    </svg>
+                </span>
+
+                <div>
+                    <div class="label">اینستاگرام</div>
+                    <div class="value">
+                        <a href="https://www.instagram.com/_samaneh1365_/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           dir="ltr">
+                            @_samaneh1365_
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="icon">✈️</span>
+
+                <div>
+                    <div class="label">تلگرام</div>
+                    <div class="value">
+                        <a href="https://t.me/hoseiny_1365"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           dir="ltr">
+                            @hoseiny_1365
+                        </a>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
